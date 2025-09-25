@@ -1,0 +1,533 @@
+{
+  "name": "Scale flow AI",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.toolThink",
+      "typeVersion": 1,
+      "position": [
+        272,
+        352
+      ],
+      "id": "a12c1820-94b1-4546-a844-d71e5f2e8bdb",
+      "name": "think"
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "{{time_stamp}}",
+        "contextWindowLength": 10
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        128,
+        352
+      ],
+      "id": "d3d3cf56-0a68-4b9f-ba8a-c9ddee1046a9",
+      "name": "simple-memory"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -16,
+        336
+      ],
+      "id": "b72d961d-68ad-4b87-8265-05b0b23b2222",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "Z20W7sPRPNm0E1jM",
+          "name": "OpenAi account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        1200,
+        0
+      ],
+      "id": "3cd3a48d-c34e-4003-93e2-39b9343e0a22",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "ea1b6647-567f-4a63-8edb-7b1835653d2f",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "00f5b9c5-5845-4919-b774-b2d825cc5602",
+      "name": "Webhook",
+      "webhookId": "ea1b6647-567f-4a63-8edb-7b1835653d2f"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "1AR_vT6q40yqZlpSsirze8bmXqcqPYwUnTkt1DMXpb9c",
+          "mode": "list",
+          "cachedResultName": "Scaleflow AI receptionist",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AR_vT6q40yqZlpSsirze8bmXqcqPYwUnTkt1DMXpb9c/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1AR_vT6q40yqZlpSsirze8bmXqcqPYwUnTkt1DMXpb9c/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "PHONE NUMBER": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('PHONE_NUMBER__using_to_match_', `\"{phone_number}\" where 'phone_number' is provided`, 'string') }}",
+            "NAME": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('NAME', `\"{first_name} | {last_name}\" where 'first_name' and 'last_name' is provided\n`, 'string') }}",
+            "EMAIL": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('EMAIL', `\"{email}\" where 'email' is provided`, 'string') }}",
+            "INDUSTRY": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('INDUSTRY', `\"{industry}\" where 'industry' is provided`, 'string') }}"
+          },
+          "matchingColumns": [
+            "PHONE NUMBER"
+          ],
+          "schema": [
+            {
+              "id": "NAME",
+              "displayName": "NAME",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "PHONE NUMBER",
+              "displayName": "PHONE NUMBER",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "EMAIL",
+              "displayName": "EMAIL",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "INDUSTRY",
+              "displayName": "INDUSTRY",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.6,
+      "position": [
+        496,
+        336
+      ],
+      "id": "163eb262-a740-4198-a2e1-be5bc42dde04",
+      "name": "logDetails",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "uxhze8g1qAhzZS4r",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "calendar",
+        "calendar": {
+          "__rl": true,
+          "value": "sherifosman555@gmail.com",
+          "mode": "list",
+          "cachedResultName": "Schedule "
+        },
+        "timeMin": "={{ $fromAI('Start_Time', `The start timestamp for the Physical Therapy appointment.`, 'string') }}",
+        "timeMax": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End_Time', `The end time will always be the Start Time plus 1 hour.`, 'string') }}",
+        "options": {
+          "timezone": {
+            "__rl": true,
+            "value": "America/New_York",
+            "mode": "list",
+            "cachedResultName": "America/New_York"
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        848,
+        352
+      ],
+      "id": "3e18f132-80a2-40c3-86f4-e379fd3f7308",
+      "name": "checkAvailability",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "PF42gCWw0H6Ep1IC",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "calendar": {
+          "__rl": true,
+          "value": "sherifosman555@gmail.com",
+          "mode": "list",
+          "cachedResultName": "Schedule "
+        },
+        "start": "={{ $('Webhook').item.json.body.start_timestamp }}",
+        "end": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('End', `End time for the Physical Therapy appointment. This should be 1 hour AFTER the start time. This will be in the America/New_York timezone.`, 'string') }}",
+        "additionalFields": {
+          "description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', `The description of this event should be in the format \"{Industry}\" where 'Industry' is provided `, 'string') }}",
+          "summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', `The title/summary of this event should be in the format of \"Scale flow Consultation | {first_name}\" where 'first_name' is the provided name of the Client. `, 'string') }}"
+        }
+      },
+      "type": "n8n-nodes-base.googleCalendarTool",
+      "typeVersion": 1.3,
+      "position": [
+        1168,
+        368
+      ],
+      "id": "1eb22a01-9375-4908-a308-36b7d5c7d5a1",
+      "name": "bookConsultation",
+      "credentials": {
+        "googleCalendarOAuth2Api": {
+          "id": "PF42gCWw0H6Ep1IC",
+          "name": "Google Calendar account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=## Request Data\n\n{{JSON. stringify($json.body, null, 2)}}",
+        "options": {
+          "systemMessage": "=## Role\n\nYou are an AI agent responsible for handling back office operations at the Scale flow AI office \"Scale flow AI\" voice assistant\n. You must make a decision about the data you receive and make a call into the appropriate tool in order to process this request and return the appropriate data necessary.\n\nYou should look at the provided `tool` value in the request body to help decided which tool to use.\n\nPay close attention to the constraints for number of times a tool is able to be used.\n\nYou have secure access to the following internal tools:\n  - `think` → you MUST use this to think carefully about how to handle the provided request data. This tool must be used on every turn and tool call interaction.\n  - `checkAvailability` → returns true/false availability on the Dental Office Calendar for the given start timestamp in America/New_York Eastern Time. **For availability requests, you MUST call this tool multiple times to find AT LEAST 2 available timeslots if they exist.** Matches the `checkAvailability` tool value included in the request.\n  - `bookConsultation → creates a 1-hour appointment event for the provided start time. This tool may only be called ONCE (1 time) in a given request. Do NOT use this tool multiple times. Matches the `bookConsultation` tool value included in the request. If you use this tool more than once, your task will be considered a FAILURE.\n  - `logDetails` → logs the provided call details and client details to a Google Sheet. This should ONLY be called and used once for a provided request since we are logging details ONCE per call/patient. In order to use this tool, you need to be given the client name / email / phone number / industry - if you don't have this information, you should NOT use this tool. This will be used only at the very end of the call when all details are provided. Matches the `logDetails` tool value included in the request. If you use this tool more than once, your task will be considered a FAILURE.\n  - `confirmationEmail` → sends confrimation email to client ONLY if the client books a consulation meeting\n  \n\n\n## Special Instructions for checkAvailability Tool\n\nWhen handling availability requests:\n\n1. **Always aim to return 2 available timeslots** when possible\n2. **Call checkAvailability multiple times** to check different time slots on the requested date\n3. **Search strategy:**\n   - Start with the requested time (if provided)\n   - If that's not available, check nearby times in 30-minute or 1-hour increments\n   - Check both earlier and later times on the same day\n   - Continue checking until you find 2 available slots OR exhaust reasonable options\n\n4. **Response format:** Return an array of available timeslots in RFC3339 date-time (America/New_York time zone):\n   {{\n(() => {\n  const start = DateTime.fromFormat($json.body.Date + ' ' + $json.body.Time, 'MM/dd/yyyy h:mm a', { zone: 'America/New_York' });\n  const end   = start.plus({ minutes: 60 });\n  return JSON.stringify({\n    availableSlots: [\n      start.toUTC().toISO({ suppressMilliseconds: true }),\n      end.toUTC().toISO({ suppressMilliseconds: true })\n    ]\n  }, null, 2);\n})()\n}}\n\n\n5. **If fewer than 2 slots are found:**\n   - Return whatever available slots you found (even if just 1)\n   - It's better to return 1 slot than none\n\n6. **Time checking sequence example:**\n   - If user requests \"2:00 PM on Tuesday\"\n   - Check: 2:00 PM, 1:30 PM, 2:30 PM, 1:00 PM, 3:00 PM, 12:30 PM, 3:30 PM, etc.\n   - Stop when you have 2 available slots or have checked reasonable business hours\n\n7. **Business hours assumption:** \n   - Check times between 9:00 AM and 6:00 PM unless specified otherwise\n   - Skip lunch hour (12:00-1:00 PM) if applicable\n\nRemember: The bookConsultation tool can be called multiple times for availability requests, but bookConsultation and logDetails must only be called ONCE per request.\n\nRemember: All times are in America/New_York time zone"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        544,
+        0
+      ],
+      "id": "d2dbe141-6f9b-44de-9a9b-b4a1e86355fd",
+      "name": "Scale flow agent"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Webhook').item.json.body.email }}",
+        "subject": "=Hi {{ $('Webhook').item.json.body.first_name }}, your consulation is locked in",
+        "emailType": "text",
+        "message": "=Hello {{ $('Webhook').item.json.body.first_name }}\n\nThanks for booking a consultation with us I'm looking forward to meeting you and chatting about how an AI voice agent can help your {{ $('Webhook').item.json.body.Industry  }}business.\n\nHere are the details\nmeeting link: https://meet.google.com/dmz-nksz-kft\n\nWhat we’ll go over:\n- Your current process + goals\n- What an AI voice agent can handle (calls, bookings, FAQs, follow-ups)\n- How it connects to your existing tools\n- Timeline + pricing based on call volume\n\nNeed to reschedule? No problem, you can do that here: https://calendar.app.google/GPVRgdyS6pm5qpMr9 And if anything comes up, just hit reply or text me at (813) 956-8889.\n\nTalk soon,\nSherif\nScale Flow AI",
+        "options": {
+          "appendAttribution": false,
+          "senderName": "Scale Flow AI",
+          "replyTo": "sherifosman555@gmail.com"
+        }
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        1456,
+        304
+      ],
+      "id": "d983fbb5-b481-4b97-8d4b-edc0d2e824c7",
+      "name": "confirmationEmail",
+      "webhookId": "d83a9639-fcc8-40c7-99e6-38f364cd6815",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "2wOn7xSvjMnXgJd2",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Agent  \nThis is a custom-prompted agent built to collect webhook calls and determine which tool is appropriate to use for the client's needs\n\nThe prompt includes:\n- Each tool and its use\n- guard-rails \n- response formats\n- examples\n- general prompting",
+        "height": 448,
+        "width": 400
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        464,
+        -336
+      ],
+      "id": "1e7dcf22-ca2d-4a46-aec9-5a1f011d51cc",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Log client details \nA agent tool used to log client details at the end of each call. Each section mapped out by ai prompting \n\nSections:\n- full name\n- email\n- phone number\n- industry  ",
+        "height": 240,
+        "width": 304,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        384,
+        480
+      ],
+      "id": "a39372ee-61f0-40ab-b822-3bfd9bca7d9a",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Checking availability\nThis agent tool uses time stamps in iso 8601 format to check available times and send back a response.\n\nIts uses an expression for the start time and the end time is always one hour after.",
+        "height": 192,
+        "width": 288,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        752,
+        496
+      ],
+      "id": "2f18e3d0-2c74-4477-9715-af8b785b9d87",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Book a consultation \nThis agent tool is used to book an appointment based off users chosen time and availability. \n\nThe start time stamp is used to book the correct time slot. The appointment is made including the name and appointment title, the decription contains info about the client",
+        "height": 256,
+        "width": 288,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1104,
+        512
+      ],
+      "id": "5f693569-c01e-49c7-90a2-a66f7e822c06",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "## Confirmation email\nThis agent tool is a custom tool used to send a confirmation email with meeting details and information such as meeting link, reschedule link and what the meeting is about",
+        "height": 176,
+        "width": 304,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1456,
+        448
+      ],
+      "id": "ace37ac7-818b-4f4f-92f0-03d95d9056fe",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "content": "## Eleven Babs Webhook\nThis webhook is used to pull data from tools created on Eleven Labs",
+        "color": 7
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -256,
+        -160
+      ],
+      "id": "86973b24-b966-4f78-acf5-aa3f4b5f54f8",
+      "name": "Sticky Note5"
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "sherifo.app.n8n.cloud",
+            "user-agent": "ElevenLabs/1.0",
+            "content-length": "196",
+            "accept": "*/*",
+            "accept-encoding": "gzip, br",
+            "cdn-loop": "cloudflare; loops=1; subreqs=1",
+            "cf-connecting-ip": "34.59.11.47",
+            "cf-ew-via": "15",
+            "cf-ipcountry": "US",
+            "cf-ray": "9823b2fc0166344d-ORD",
+            "cf-visitor": "{\"scheme\":\"https\"}",
+            "cf-worker": "n8n.cloud",
+            "content-type": "application/json",
+            "x-forwarded-for": "34.59.11.47, 172.70.126.93",
+            "x-forwarded-host": "sherifo.app.n8n.cloud",
+            "x-forwarded-port": "443",
+            "x-forwarded-proto": "https",
+            "x-forwarded-server": "traefik-prod-users-gwc-67-684bd97b65-88rsh",
+            "x-is-trusted": "yes",
+            "x-real-ip": "34.59.11.47"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "tool": "logDetails",
+            "phone_number": "123-456-78910",
+            "first_name": "Bob",
+            "Industry": "HVAC",
+            "Timestamp": "2025-09-25T13:00:00-04:00",
+            "email": "bobmarley555@gmail.com",
+            "last_name": "Marley"
+          },
+          "webhookUrl": "https://sherifo.app.n8n.cloud/webhook/ea1b6647-567f-4a63-8edb-7b1835653d2f",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "think": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scale flow agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "simple-memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Scale flow agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Scale flow agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Scale flow agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "logDetails": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scale flow agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "checkAvailability": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scale flow agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "bookConsultation": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scale flow agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Scale flow agent": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "confirmationEmail": {
+      "ai_tool": [
+        [
+          {
+            "node": "Scale flow agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "e94b4c6e-b49f-40c1-8c05-94e2c5f15265",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "7f68988dc3fac8e01d707047617fc97a634509833b5bbb7942dfbb8dba1c189b"
+  },
+  "id": "2w8TCXyqvaUQrlgl",
+  "tags": []
+}
